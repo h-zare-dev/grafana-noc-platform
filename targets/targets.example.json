@@ -1,0 +1,1 @@
+[{"targets":["127.0.0.1:9100"],"labels":{"instance":"demo-node","server_id":"demo-01","role":"linux","provider":"lab","country":"unknown","environment":"lab"}}]
