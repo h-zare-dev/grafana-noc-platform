@@ -1,0 +1,14 @@
+targets/*
+!targets/targets.example.json
+.env*
+*.key
+*.pem
+*.db
+*.sqlite*
+*.zip
+*.tar*
+secrets/
+backups/
+exports/
+grafana_data/
+prometheus_data/
