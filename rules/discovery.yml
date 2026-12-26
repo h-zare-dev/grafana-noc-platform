@@ -1,0 +1,19 @@
+---
+groups:
+  - name: optional-discovery
+    rules:
+      - alert: NocDiscoveryStale
+        expr: absent(noc_discovery_timestamp_seconds) or (time() - noc_discovery_timestamp_seconds > 180)
+        for: 2m
+        labels:
+          severity: warning
+      - alert: NocTargetMissing
+        expr: noc_discovery_expected unless on(server_id) up{job="marzban_nodes"}
+        for: 2m
+        labels:
+          severity: warning
+      - alert: NocScrapeFailed
+        expr: up{job="marzban_nodes"} == 0
+        for: 4m
+        labels:
+          severity: critical
