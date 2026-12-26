@@ -27,4 +27,4 @@ Replace the local ignored target file with validated JSON via an atomic rename. 
 - [Independent NOC roadmap](docs/roadmap.md)
 - [Optional discovery contract](docs/discovery-v1.md)
 
-All future phases are proposals. No controller API, bot, dashboard bundle or automatic remediation is installed here.
+Optional HTTPS discovery, a dashboard and alert templates are available. Follow the discovery guide to opt in. Standalone file discovery remains the default.

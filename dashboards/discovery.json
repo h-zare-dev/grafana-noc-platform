@@ -1,0 +1,214 @@
+{
+  "title": "Discovery and scrape health",
+  "uid": "noc-discovery-v1",
+  "schemaVersion": 39,
+  "refresh": "30s",
+  "templating": {
+    "list": [
+      {
+        "name": "source",
+        "type": "datasource",
+        "query": "prometheus"
+      },
+      {
+        "name": "provider",
+        "type": "query",
+        "datasource": {
+          "type": "prometheus",
+          "uid": "$source"
+        },
+        "query": "label_values(up{job=\"marzban_nodes\"}, provider)",
+        "multi": true,
+        "includeAll": true,
+        "allValue": ".*",
+        "refresh": 1,
+        "current": {
+          "text": "All",
+          "value": "$__all"
+        }
+      },
+      {
+        "name": "country",
+        "type": "query",
+        "datasource": {
+          "type": "prometheus",
+          "uid": "$source"
+        },
+        "query": "label_values(up{job=\"marzban_nodes\"}, country)",
+        "multi": true,
+        "includeAll": true,
+        "allValue": ".*",
+        "refresh": 1,
+        "current": {
+          "text": "All",
+          "value": "$__all"
+        }
+      },
+      {
+        "name": "pool",
+        "type": "query",
+        "datasource": {
+          "type": "prometheus",
+          "uid": "$source"
+        },
+        "query": "label_values(up{job=\"marzban_nodes\"}, pool)",
+        "multi": true,
+        "includeAll": true,
+        "allValue": ".*",
+        "refresh": 1,
+        "current": {
+          "text": "All",
+          "value": "$__all"
+        }
+      },
+      {
+        "name": "role",
+        "type": "query",
+        "datasource": {
+          "type": "prometheus",
+          "uid": "$source"
+        },
+        "query": "label_values(up{job=\"marzban_nodes\"}, role)",
+        "multi": true,
+        "includeAll": true,
+        "allValue": ".*",
+        "refresh": 1,
+        "current": {
+          "text": "All",
+          "value": "$__all"
+        }
+      },
+      {
+        "name": "environment",
+        "type": "query",
+        "datasource": {
+          "type": "prometheus",
+          "uid": "$source"
+        },
+        "query": "label_values(up{job=\"marzban_nodes\"}, environment)",
+        "multi": true,
+        "includeAll": true,
+        "allValue": ".*",
+        "refresh": 1,
+        "current": {
+          "text": "All",
+          "value": "$__all"
+        }
+      }
+    ]
+  },
+  "panels": [
+    {
+      "id": 1,
+      "title": "Exporter health",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 12,
+        "h": 8
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "$source"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "up{job=\"marzban_nodes\",provider=~\"$provider\",country=~\"$country\",pool=~\"$pool\",role=~\"$role\",environment=~\"$environment\"}",
+          "legendFormat": "{{instance}} {{server_id}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 2,
+      "title": "Discovery age in seconds",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 12,
+        "h": 8
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "$source"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "time() - noc_discovery_timestamp_seconds",
+          "legendFormat": "{{instance}} {{server_id}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s"
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 3,
+      "title": "Expected but absent",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 0,
+        "y": 8,
+        "w": 12,
+        "h": 8
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "$source"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "noc_discovery_expected unless on(server_id) up{job=\"marzban_nodes\"}",
+          "legendFormat": "{{instance}} {{server_id}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 4,
+      "title": "Exporter scrape duration",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 12,
+        "y": 8,
+        "w": 12,
+        "h": 8
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "$source"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "scrape_duration_seconds{job=\"marzban_nodes\",provider=~\"$provider\",country=~\"$country\",pool=~\"$pool\",role=~\"$role\",environment=~\"$environment\"}",
+          "legendFormat": "{{instance}} {{server_id}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s"
+        },
+        "overrides": []
+      }
+    }
+  ]
+}

@@ -42,3 +42,5 @@ Test a healthy exporter with an unhealthy service, one bad probe location and a 
 ## N5 · Operations and acceptance
 
 Track detection time, recovery time, duplicate notifications, percentage of expected samples and capacity headroom by role. Compare similar traffic windows before and after a canary. Require an operator decision for production remediation. Test upgrades and restores on clean volumes, including an installation with no controller, panel or Telegram. Ship in small versioned releases with a rollback note, owner and test evidence for each phase.
+
+The optional discovery consumer and its health templates are available on development. See [setup](discovery-v1.md). Other milestones retain their existing acceptance criteria.
