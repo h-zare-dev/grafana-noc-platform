@@ -51,3 +51,13 @@ class Refresh(unittest.TestCase):
         with self.assertRaises(OSError):
             run([self.row])
         self.assertEqual(self.path.read_bytes(), good)
+
+    def test_dashboard_legends_identify_the_right_series(self):
+        dashboard = Path(__file__).resolve().parents[1] / 'dashboards' / 'discovery.json'
+        targets = {p['id']: p['targets'][0] for p in json.loads(dashboard.read_text())['panels']}
+        # The age is per collector. The expected series identifies the missing
+        # server by ID, even when Prometheus adds a collector instance label.
+        self.assertIn('noc_discovery_timestamp_seconds', targets[2]['expr'])
+        self.assertEqual(targets[2]['legendFormat'], '{{instance}}')
+        self.assertIn('noc_discovery_expected', targets[3]['expr'])
+        self.assertEqual(targets[3]['legendFormat'], '{{server_id}}')

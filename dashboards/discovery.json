@@ -144,7 +144,7 @@
         {
           "refId": "A",
           "expr": "time() - noc_discovery_timestamp_seconds",
-          "legendFormat": "{{instance}} {{server_id}}"
+          "legendFormat": "{{instance}}"
         }
       ],
       "fieldConfig": {
@@ -172,7 +172,7 @@
         {
           "refId": "A",
           "expr": "noc_discovery_expected unless on(server_id) up{job=\"marzban_nodes\"}",
-          "legendFormat": "{{instance}} {{server_id}}"
+          "legendFormat": "{{server_id}}"
         }
       ],
       "fieldConfig": {
